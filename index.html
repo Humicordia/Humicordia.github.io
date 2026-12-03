@@ -107,21 +107,44 @@
         }
         h1 { margin: 0; font-size: 30px; font-weight: 700; letter-spacing: .02em; }
 
-        .all-streak {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
+        /* ---------- 顶部统计卡片 ---------- */
+        .stat-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .stat-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 14px 16px;
+            box-shadow: var(--shadow);
+            min-width: 0;
+        }
+        .stat-label {
             font-size: 13px;
             color: var(--muted);
-            font-weight: 500;
             letter-spacing: .02em;
-            line-height: 1.3;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
-        .all-streak b {
-            color: var(--green);
+        .stat-value {
+            display: flex;
+            align-items: baseline;
+            gap: 3px;
+            margin-top: 7px;
             font-family: var(--font-digit);
-            font-size: 15px;
-            font-weight: 700;
+        }
+        .stat-value b { font-size: 26px; font-weight: 700; line-height: 1; }
+        .stat-unit { font-size: 13px; color: var(--muted); }
+        .stat-sub {
+            margin-top: 7px;
+            font-size: 12px;
+            color: var(--muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .date-chip {
@@ -319,6 +342,233 @@
             color: var(--muted); font-size: 15px; line-height: 1.9;
         }
         .empty .big { font-size: 40px; margin-bottom: 10px; opacity: .65; }
+
+        /* ---------- 全年热力图 ---------- */
+        .heat-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 16px 18px 14px;
+            box-shadow: var(--shadow);
+            margin-top: 16px;
+        }
+        .heat-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .heat-head-left { min-width: 0; }
+        .heat-title-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 0;
+            border: none;
+            background: none;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity .2s;
+        }
+        .heat-title-btn:active { opacity: .6; }
+        .heat-title-btn.back .heat-arrow { order: -1; }
+        .heat-arrow {
+            font-family: var(--font-digit);
+            font-size: 13px;
+            color: var(--muted);
+        }
+        .heat-sub {
+            margin-top: 3px;
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+        .heat-legend {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 3px;
+            flex: 0 0 auto;
+            padding-top: 2px;
+            font-size: 11px;
+            color: var(--muted);
+        }
+        .heat-legend .lg-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+        }
+        .heat-legend-set {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 3px;
+        }
+        .heat-legend .heat-cell {
+            display: block;
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            cursor: default;
+            outline: none;
+        }
+        .heat-legend .heat-cell.miss::after {
+            font-size: 7px;
+        }
+        .heat-plan-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .heat-back {
+            flex: 0 0 auto;
+            padding: 7px 10px;
+            border: 1.5px solid var(--line);
+            border-radius: 9px;
+            background: transparent;
+            color: var(--muted);
+            font-family: inherit;
+            font-size: 12px;
+            cursor: pointer;
+            transition: color .15s, border-color .15s;
+        }
+        .heat-back:hover { color: var(--text); border-color: var(--muted); }
+        .heat-select {
+            flex: 1;
+            min-width: 0;
+            padding: 8px 10px;
+            border: 1.5px solid var(--line);
+            border-radius: 10px;
+            background: transparent;
+            color: var(--text);
+            font-family: var(--font-calligraphy);
+            font-size: 14px;
+            outline: none;
+        }
+        .heat-select:focus { border-color: var(--accent); }
+        .heat-plan-meta {
+            flex: 0 0 auto;
+            font-size: 12px;
+            color: var(--muted);
+            font-family: var(--font-digit);
+            white-space: nowrap;
+        }
+        .heat-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 30px);
+            gap: 4px;
+            width: 234px;
+            margin: 0 auto 5px;
+            text-align: center;
+            font-size: 11px;
+            color: var(--muted);
+        }
+        .heat-scroll {
+            width: 234px;
+            margin: 0 auto;
+            max-height: 430px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .heat-scroll::-webkit-scrollbar { width: 0; height: 0; }
+        .heat-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 30px);
+            gap: 4px;
+            width: 234px;
+            margin: 0 auto;
+        }
+        .heat-cell {
+            width: 30px;
+            height: 30px;
+            border-radius: 4px;
+            background: var(--dot-future);
+            cursor: pointer;
+            outline: 2px solid transparent;
+            outline-offset: 1px;
+            touch-action: manipulation;
+            position: relative;
+            transition: outline-color .15s, filter .15s;
+        }
+        .heat-cell:hover { filter: brightness(1.08); }
+        .heat-cell.out { visibility: hidden; cursor: default; }
+        .heat-cell.none {
+            background: transparent;
+            box-shadow: inset 0 0 0 1.5px var(--line);
+        }
+        .heat-cell.future { background: var(--dot-future); }
+
+        /* 完成比例渐变（当天完成了一项以上就用这套） */
+        .heat-cell.h1 { background: rgba(35,193,122,.30); }
+        .heat-cell.h2 { background: rgba(35,193,122,.50); }
+        .heat-cell.h3 { background: rgba(35,193,122,.72); }
+        .heat-cell.h4 { background: var(--green); }
+        .heat-cell.done { background: var(--green); }
+
+        /* 一项都没完成：浅橙 + × */
+        .heat-cell.miss { background: rgba(245,166,35,.30); }
+        .heat-cell.miss::after {
+            content: '×';
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-digit);
+            font-size: 15px;
+            line-height: 1;
+            color: var(--orange);
+        }
+
+        /* 每月 1 号：浅蓝外框 + 格子里的月份数字 */
+        .heat-cell.m1 { outline: 2px solid #9dbcff; outline-offset: -2px; }
+        .heat-cell.m1::before {
+            content: attr(data-month);
+            position: absolute;
+            top: 1px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-family: var(--font-digit);
+            font-size: 8px;
+            line-height: 1;
+            color: var(--muted);
+            pointer-events: none;
+        }
+        .heat-cell.m1.done::before { color: rgba(255,255,255,.9); }
+        .heat-cell.m1.miss::before { color: rgba(160,80,0,.85); }
+        /* 1 号又没完成：数字在上，× 挪到下面，避免叠在一起 */
+        .heat-cell.m1.miss::after {
+            align-items: flex-end;
+            padding-bottom: 3px;
+            font-size: 12px;
+        }
+
+        .heat-cell.selected { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+        @media (prefers-color-scheme: dark) {
+            .heat-cell.h1 { background: rgba(47,206,135,.32); }
+            .heat-cell.h2 { background: rgba(47,206,135,.52); }
+            .heat-cell.h3 { background: rgba(47,206,135,.74); }
+            .heat-cell.miss { background: rgba(245,184,66,.26); }
+            .heat-cell.m1 { outline-color: #7ea6ff; }
+            .heat-cell.m1::before { color: var(--muted); }
+            .heat-cell.m1.miss::before { color: #f5b942; }
+        }
+
+        .heat-detail {
+            margin-top: 10px;
+            min-height: 20px;
+            font-size: 13px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
 
         /* ---------- 弹窗 ---------- */
         .overlay {
@@ -587,13 +837,24 @@
     <header class="header-top">
         <div class="header-titles">
             <h1>每日打卡</h1>
-            <div class="all-streak" id="allStreak" hidden>🔥 已连续打卡 <b id="allStreakNum">0</b> 天</div>
         </div>
         <button class="date-chip" id="dateChip" type="button">
             <span id="dateChipText"></span>
             <span class="chip-arrow">▾</span>
         </button>
     </header>
+
+    <section class="stat-row">
+        <div class="stat-card">
+            <div class="stat-label">🔥 当前连续</div>
+            <div class="stat-value"><b id="streakNum">0</b><span class="stat-unit">天</span></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">📊 历史完成率</div>
+            <div class="stat-value"><b id="rateNum">—</b><span class="stat-unit" id="rateUnit"></span></div>
+            <div class="stat-sub" id="rateSub">暂无应打卡记录</div>
+        </div>
+    </section>
 
     <div class="tip-notice">💡 点击右上角日期查看日历，可补卡或提前打卡 · 长按圆圈清零当日进度 · 长按方块后半部分拖动排序</div>
 
@@ -623,6 +884,52 @@
         <div>还没有计划</div>
         <div style="font-size:14px;">点击上方「+ 批量添加」，开启你的打卡之旅</div>
     </div>
+
+    <section class="heat-card">
+        <div class="heat-head">
+            <div class="heat-head-left">
+                <button class="heat-title-btn" id="heatTitle" type="button">
+                    <span id="heatTitleLabel">全年热力图</span>
+                    <span class="heat-arrow" id="heatArrow">›</span>
+                </button>
+                <div class="heat-sub" id="heatSub"></div>
+            </div>
+            <div class="heat-legend">
+                <div class="heat-legend-set" id="heatLegendAll">
+                    <span class="lg-row"><i class="heat-cell miss"></i>未完成</span>
+                    <span class="lg-row">
+                        少
+                        <i class="heat-cell h1"></i>
+                        <i class="heat-cell h2"></i>
+                        <i class="heat-cell h3"></i>
+                        <i class="heat-cell h4"></i>
+                        多
+                    </span>
+                </div>
+                <div class="heat-legend-set" id="heatLegendPlan" hidden>
+                    <span class="lg-row"><i class="heat-cell done"></i>完成</span>
+                    <span class="lg-row"><i class="heat-cell miss"></i>未完成</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="heat-plan-bar" id="heatPlanBar" hidden>
+            <button class="heat-back" id="heatBack" type="button">‹ 总览</button>
+            <select class="heat-select" id="heatPlanSelect"></select>
+            <span class="heat-plan-meta" id="heatPlanMeta"></span>
+        </div>
+
+        <div class="heat-weekdays">
+            <span>日</span><span>一</span><span>二</span><span>三</span>
+            <span>四</span><span>五</span><span>六</span>
+        </div>
+
+        <div class="heat-scroll" id="heatScroll">
+            <div class="heat-grid" id="heatGrid"></div>
+        </div>
+
+        <div class="heat-detail" id="heatDetail">点按格子查看当天完成情况</div>
+    </section>
 </div>
 
 <div class="overlay" id="overlay" hidden>
@@ -730,7 +1037,7 @@
     <!-- 打卡日历 -->
     <div class="modal" id="calendarModal" hidden>
         <h2>打卡日历</h2>
-        <p class="hint">绿点=全部完成 · 橙点=部分完成 · 灰点=未完成 · 空心=未来<br>点击右侧圆圈打卡（过去补卡 / 未来确认一次）· 长按圆圈可清零该日记录</p>
+        <p class="hint">点击右侧圆圈打卡（过去补卡 / 未来确认一次）· 长按圆圈可清零该日记录</p>
 
         <div class="cal-header">
             <button class="cal-nav" id="calPrev" type="button" title="上个月">‹</button>
@@ -811,6 +1118,12 @@
     var calYear = 0;
     var calMonth = 0;
     var calSelectedKey = '';
+
+    // 热力图
+    var heatMode = 'all';
+    var heatPlanId = null;
+    var heatSelectedKey = '';
+    var heatScrolled = false;
 
     // 已确认提前打卡的未来日期（同一天只弹一次确认）
     var futureConfirmedDates = new Set();
@@ -1027,14 +1340,7 @@
         var now = new Date();
         $('#dateChipText').textContent = (now.getMonth() + 1) + '月' + now.getDate() + '日 · ' + weekdayText(t);
 
-        // 连续完成全部计划天数（≥ 3 天显示）
-        var allStreak = getAllDoneStreak();
-        if (allStreak >= 3) {
-            $('#allStreakNum').textContent = allStreak;
-            $('#allStreak').hidden = false;
-        } else {
-            $('#allStreak').hidden = true;
-        }
+        renderStats();
 
         var pct = 0;
         if (!plans.length) {
@@ -1060,6 +1366,18 @@
 
         $('#planList').innerHTML = plans.map(function (p) { return planHTML(p, t); }).join('');
         $('#empty').hidden = plans.length > 0;
+
+        // 单项模式下计划被删光 / 当前项被删，自动修正
+        if (heatMode === 'plan') {
+            if (!state.plans.length) {
+                heatMode = 'all';
+            } else if (!heatPlan()) {
+                heatPlanId = state.plans[0].id;
+            }
+        }
+
+        renderHeatmap();
+        syncHeatHeader();
     }
 
     // ====================打卡（今天）====================
@@ -1296,28 +1614,226 @@
         return { total: total, done: done };
     }
 
-    // 连续「全部完成」的天数
-    function getAllDoneStreak() {
-        if (!state.plans.length) return 0;
-        var t = today();
-        var ts = getDayStats(t);
-
-        var cur;
-        if (ts.total > 0 && ts.done === ts.total) {
-            cur = t;
-        } else {
-            cur = shiftKey(t, -1);
+    // 连续天数：当天有任意一条打卡记录就算（不要求全部计划完成）
+    function hasCheckin(key) {
+        for (var i = 0; i < state.plans.length; i++) {
+            if ((state.plans[i].records[key] || 0) > 0) return true;
         }
+        return false;
+    }
 
+    function getCheckinStreak() {
+        var cur = hasCheckin(today()) ? today() : shiftKey(today(), -1);
         var streak = 0;
-        while (streak < 3000) {
-            var st = getDayStats(cur);
-            if (st.total === 0) break;
-            if (st.done < st.total) break;
+        while (streak < 3000 && hasCheckin(cur)) {
             streak++;
             cur = shiftKey(cur, -1);
         }
         return streak;
+    }
+
+    // ====================顶部统计====================
+    // 历史完成率 = 已完成的格数 ÷ 应打卡的格数
+    // 应打卡范围：计划开始日（没填就从该计划最早一条记录算起，都没有就算今天）
+    //             到 今天 或 计划结束日（取较早的那个）
+    function planCells(plan) {
+        var t = today();
+        var firstRec = '';
+        for (var k in plan.records) {
+            if (!firstRec || k < firstRec) firstRec = k;
+        }
+
+        var from = plan.start || firstRec || t;
+        var to = (plan.end && plan.end < t) ? plan.end : t;
+        var out = { done: 0, total: 0 };
+        if (from > to) return out;
+
+        var goal = plan.goal || 1;
+        var d = from;
+        while (d <= to) {
+            out.total++;
+            if ((plan.records[d] || 0) >= goal) out.done++;
+            d = shiftKey(d, 1);
+        }
+        return out;
+    }
+
+    function getOverallStats() {
+        var expected = 0;
+        var done = 0;
+
+        state.plans.forEach(function (p) {
+            var s = planCells(p);
+            done += s.done;
+            expected += s.total;
+        });
+
+        return { expected: expected, done: done, rate: expected ? done / expected : 0 };
+    }
+
+    function renderStats() {
+        $('#streakNum').textContent = getCheckinStreak();
+
+        var os = getOverallStats();
+        if (os.expected > 0) {
+            var pct = Math.round(os.rate * 1000) / 10;
+            $('#rateNum').textContent = (pct % 1 === 0) ? String(pct) : pct.toFixed(1);
+            $('#rateUnit').textContent = '%';
+            $('#rateSub').textContent = '完成 ' + os.done + ' / 应打 ' + os.expected + ' 格';
+        } else {
+            $('#rateNum').textContent = '—';
+            $('#rateUnit').textContent = '';
+            $('#rateSub').textContent = '暂无应打卡记录';
+        }
+    }
+
+    // ====================全年热力图（7 列 × N 周，竖版）====================
+    // 一列一个星期几（日→六），一行一周；格子数按年份自动变化
+    function heatRange() {
+        var y = new Date().getFullYear();
+        var jan1 = new Date(y, 0, 1);
+        var dec31 = new Date(y, 11, 31);
+        return {
+            year: y,
+            first: new Date(y, 0, 1 - jan1.getDay()),
+            last: new Date(y, 11, 31 + (6 - dec31.getDay()))
+        };
+    }
+
+    function heatPlan() {
+        if (heatMode !== 'plan' || !heatPlanId) return null;
+        for (var i = 0; i < state.plans.length; i++) {
+            if (state.plans[i].id === heatPlanId) return state.plans[i];
+        }
+        return null;
+    }
+
+    function planActiveOn(plan, key) {
+        if (plan.start && key < plan.start) return false;
+        if (plan.end && key > plan.end) return false;
+        return true;
+    }
+
+    function heatCellClass(key, inYear) {
+        if (!inYear) return 'heat-cell out';
+        if (key > today()) return 'heat-cell future';
+
+        if (heatMode === 'plan') {
+            var p = heatPlan();
+            if (!p || !planActiveOn(p, key)) return 'heat-cell none';
+            return (p.records[key] || 0) >= (p.goal || 1) ? 'heat-cell done' : 'heat-cell miss';
+        }
+
+        var st = getDayStats(key);
+        if (st.total === 0) return 'heat-cell none';
+        if (st.done === 0) return 'heat-cell miss';
+        var r = st.done / st.total;
+        var lv = r >= 1 ? 4 : (r >= 0.75 ? 3 : (r >= 0.5 ? 2 : 1));
+        return 'heat-cell h' + lv;
+    }
+
+    function heatDetailText(key) {
+        var p = key.split('-').map(Number);
+        var wd = '日一二三四五六'[new Date(p[0], p[1] - 1, p[2]).getDay()];
+        var head = key + ' 周' + wd;
+
+        if (key > today()) return head + ' · 未来日期';
+
+        if (heatMode === 'plan') {
+            var pl = heatPlan();
+            if (!pl) return head + ' · 未选择计划';
+            if (!planActiveOn(pl, key)) return head + ' · 该计划当天不生效';
+            var c = pl.records[key] || 0;
+            var g = pl.goal || 1;
+            if (c >= g) return head + ' · ' + pl.name + '：已完成 ' + c + '/' + g;
+            if (c > 0) return head + ' · ' + pl.name + '：完成 ' + c + '/' + g;
+            return head + ' · ' + pl.name + '：未完成';
+        }
+
+        var st = getDayStats(key);
+        if (st.total === 0) return head + ' · 没有进行中的计划';
+        var pct = Math.round((st.done / st.total) * 100);
+        return head + ' · 完成 ' + st.done + ' / ' + st.total + ' 项（' + pct + '%）';
+    }
+
+    function updateHeatDetail() {
+        if (!heatSelectedKey) return;
+        $('#heatDetail').textContent = heatDetailText(heatSelectedKey);
+    }
+
+    function renderPlanOptions() {
+        var sel = $('#heatPlanSelect');
+        sel.innerHTML = state.plans.map(function (p) {
+            return '<option value="' + p.id + '">' + escapeHTML(p.name) + '</option>';
+        }).join('');
+        if (heatPlanId) sel.value = heatPlanId;
+    }
+
+    function syncHeatHeader() {
+        var isPlan = heatMode === 'plan';
+        if (isPlan) $('#heatTitle').classList.add('back');
+        else $('#heatTitle').classList.remove('back');
+        $('#heatArrow').textContent = isPlan ? '‹' : '›';
+        $('#heatPlanBar').hidden = !isPlan;
+        $('#heatLegendAll').hidden = isPlan;
+        $('#heatLegendPlan').hidden = !isPlan;
+
+        var range = heatRange();
+        var weeks = Math.ceil((range.last - range.first + 86400000) / (86400000 * 7));
+
+        if (isPlan) {
+            var p = heatPlan();
+            var cells = p ? planCells(p) : { done: 0, total: 0 };
+            $('#heatSub').textContent = range.year + ' 年 · ' + (p ? p.name : '未选择计划') +
+                ' · 完成 ' + cells.done + '/' + cells.total + ' 天';
+            renderPlanOptions();
+        } else {
+            $('#heatSub').textContent = range.year + ' 年 · ' + weeks + ' 周';
+        }
+    }
+
+    function renderHeatmap() {
+        var grid = $('#heatGrid');
+        var sc = $('#heatScroll');
+        var prevScroll = sc ? sc.scrollTop : 0;
+        var range = heatRange();
+        var html = '';
+        var day = new Date(range.first.getFullYear(), range.first.getMonth(), range.first.getDate());
+
+        while (day <= range.last) {
+            var key = toKey(day);
+            var inYear = day.getFullYear() === range.year;
+            var cls = heatCellClass(key, inYear);
+            var monthAttr = '';
+            if (inYear && day.getDate() === 1) {
+                cls += ' m1';
+                monthAttr = ' data-month="' + (day.getMonth() + 1) + '"';
+            }
+            html += '<div class="' + cls + '" data-key="' + key + '"' + monthAttr + '></div>';
+            day.setDate(day.getDate() + 1);
+        }
+        grid.innerHTML = html;
+
+        if (heatSelectedKey) {
+            var sel = grid.querySelector('.heat-cell[data-key="' + heatSelectedKey + '"]');
+            if (sel) sel.classList.add('selected');
+            updateHeatDetail();
+        }
+
+        // 第一次渲染滚到今天附近，之后保持用户当前的位置
+        if (sc) {
+            if (!heatScrolled) {
+                var tEl = grid.querySelector('.heat-cell[data-key="' + today() + '"]');
+                if (tEl) {
+                    var r1 = tEl.getBoundingClientRect();
+                    var r2 = sc.getBoundingClientRect();
+                    sc.scrollTop += (r1.top - r2.top) - (r2.height - r1.height) / 2;
+                }
+                heatScrolled = true;
+            } else {
+                sc.scrollTop = prevScroll;
+            }
+        }
     }
 
     function renderCalendar() {
@@ -1707,6 +2223,50 @@
     // 日期按钮 → 日历
     $('#dateChip').addEventListener('click', openCalendar);
 
+    // 热力图：点按格子显示当天日期与完成情况
+    $('#heatGrid').addEventListener('click', function (e) {
+        var cell = e.target.closest('.heat-cell');
+        if (!cell || !cell.dataset.key) return;
+        heatSelectedKey = cell.dataset.key;
+
+        var prev = this.querySelector('.heat-cell.selected');
+        if (prev) prev.classList.remove('selected');
+        cell.classList.add('selected');
+
+        updateHeatDetail();
+    });
+
+    // 热力图标题：总览 → 单项，再点返回总览
+    $('#heatTitle').addEventListener('click', function () {
+        if (heatMode === 'all') {
+            if (!state.plans.length) { toast('还没有计划'); return; }
+            heatMode = 'plan';
+            if (!heatPlan()) heatPlanId = state.plans[0].id;
+        } else {
+            heatMode = 'all';
+        }
+        heatSelectedKey = today();
+        heatScrolled = false;
+        renderHeatmap();
+        syncHeatHeader();
+    });
+
+    $('#heatBack').addEventListener('click', function () {
+        heatMode = 'all';
+        heatSelectedKey = today();
+        heatScrolled = false;
+        renderHeatmap();
+        syncHeatHeader();
+    });
+
+    $('#heatPlanSelect').addEventListener('change', function () {
+        heatPlanId = this.value;
+        heatSelectedKey = today();
+        heatScrolled = false;
+        renderHeatmap();
+        syncHeatHeader();
+    });
+
     $('#calPrev').addEventListener('click', function () {
         calMonth--;
         if (calMonth < 0) { calMonth = 11; calYear--; }
@@ -2001,11 +2561,16 @@
     function init() {
         loadData();
         lastDay = today();
+        heatSelectedKey = today();
         render();
 
         setInterval(function () {
             var t = today();
-            if (t !== lastDay) { lastDay = t; render(); }
+            if (t !== lastDay) {
+                lastDay = t;
+                heatSelectedKey = t;
+                render();
+            }
         }, 30000);
     }
 
